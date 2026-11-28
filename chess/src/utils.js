@@ -14,4 +14,14 @@ function cordToIndex(x, y) {
   return y * 8 + x - 9;
 }
 
-export { vec2ToCord, cordToIndex };
+function idToPiece(pieceId) {
+  if (PIECES[i] != null) return PIECES[i];
+
+  return 0;
+}
+
+function pieceToId(pieceName) {
+  return PIECES.indexOf(pieceName);
+}
+
+export { vec2ToCord, cordToIndex, idToPiece };
