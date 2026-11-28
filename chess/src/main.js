@@ -176,7 +176,7 @@ function drawPieces() {
     ]);
   }
 }
-
+// abc
 onHover("whitePiece", () => {
   isHovering = true;
   console.log(isHovering);
