@@ -29,13 +29,13 @@ function loadSprites() {
       width: PIECE_WIDTH,
       height: PIECE_WIDTH,
     },
-    whiteHorse: {
+    whiteKnight: {
       x: PIECE_DIFF * 1,
       y: PIECE_DIFF * 0,
       width: PIECE_WIDTH,
       height: PIECE_WIDTH,
     },
-    blackHorse: {
+    blackKnight: {
       x: PIECE_DIFF * 1,
       y: PIECE_DIFF * 1,
       width: PIECE_WIDTH,
@@ -102,14 +102,33 @@ function drawBoardColorUI(x) {
   ]);
 }
 
-function drawPieces() {
-  for (let i = 0; i < board.length; i++) {
-    var pieceId = board[i][1];
-    var pieceMarginL = indexToPixelPos(i)[0];
-    var pieceMarginT = indexToPixelPos(i)[1];
-    var pieceColor = isPieceWhite(pieceId) ? "whitePiece" : "blackPiece";
+function drawIndexes() {
+  for (let i = 0; i < 64; i++) {
+    var x = MARGIN_LEFT + (i % 8) * CELL_WIDTH + 0.1 * CELL_WIDTH;
+    var y = MARGIN_TOP + Math.floor(i / 8) * CELL_WIDTH + 0.05 * CELL_WIDTH;
+
     add([
-      sprite(pieceId),
+      pos(x, y),
+      text(i + 1, {
+        size: 6 * SCALE,
+        font: "sans-serif",
+      }),
+      z(999),
+      color(0, 0, 0),
+    ]);
+  }
+}
+
+function drawPieces() {
+  for (let i = 0; i < 64; i++) {
+    var pieceName = board[i][1];
+    if (!pieceName) continue;
+    var pieceMarginL = MARGIN_LEFT + (i % 8) * CELL_WIDTH + 0.15 * CELL_WIDTH;
+    var pieceMarginT =
+      MARGIN_TOP + Math.floor(i / 8) * CELL_WIDTH + 0.1 * CELL_WIDTH;
+    var pieceColor = isPieceWhite(pieceName) ? "whitePiece" : "blackPiece";
+    add([
+      sprite(pieceName),
       pos(pieceMarginL, pieceMarginT),
       scale(SCALE),
       area(),
@@ -199,4 +218,11 @@ function initDraw() {
   initDrawPieces();
 }
 
-export { initDraw, loadSprites, drawBoard, drawBoardColorUI, drawPieces };
+export {
+  initDraw,
+  loadSprites,
+  drawBoard,
+  drawBoardColorUI,
+  drawPieces,
+  drawIndexes,
+};
